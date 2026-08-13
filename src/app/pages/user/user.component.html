@@ -1,0 +1,75 @@
+<section class="user-page">
+  <div class="user-shell">
+    <div class="browser-window">
+      <header class="browser-bar">
+        <div class="browser-controls" aria-label="Browser controls">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+
+        <div class="address-bar">
+          <span class="lock">◌</span>
+          <span>http://localhost:4200/usuario</span>
+        </div>
+
+        <button type="button" class="mini-logout-btn" (click)="logout()">Logout</button>
+      </header>
+
+      <div class="panel-surface">
+        <div class="alert error" *ngIf="errorMessage">{{ errorMessage }}</div>
+        <div class="alert success" *ngIf="infoMessage">{{ infoMessage }}</div>
+        <div class="alert info" *ngIf="!user && !errorMessage">Esperando respuesta del servidor...</div>
+
+        <div *ngIf="!isLoading && user" class="welcome-layout">
+          <div class="welcome-panel">
+            <p class="eyebrow">Bienvenido</p>
+            <h1>{{ user.nombreCompleto }}</h1>
+            <p class="user-email">{{ user.email }}</p>
+
+            <div class="token-status">
+              <span class="label">Token JWT</span>
+              <strong>{{ token ? 'Activo' : 'No disponible' }}</strong>
+            </div>
+
+            <div class="roles-wrap">
+              <span class="label">Roles</span>
+              <div class="role-stack">
+                <span class="role-badge" *ngFor="let role of user.roles">{{ role }}</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="details-panel">
+            <div class="detail-card">
+              <h2>Datos del usuario</h2>
+
+              <div class="info-row">
+                <span class="label">Nombre</span>
+                <strong>{{ user.nombreCompleto }}</strong>
+              </div>
+
+              <div class="info-row">
+                <span class="label">Correo</span>
+                <strong>{{ user.email }}</strong>
+              </div>
+
+              <div class="info-row">
+                <span class="label">ID</span>
+                <strong>{{ user.id }}</strong>
+              </div>
+            </div>
+
+            <div class="token-card">
+              <h2>Token JWT</h2>
+              <div class="token-box">{{ token }}</div>
+              <button type="button" class="copy-btn" (click)="copyToken()">
+                {{ isCopying ? 'Token copiado' : 'Copiar token' }}
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
