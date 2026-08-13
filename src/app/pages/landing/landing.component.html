@@ -1,0 +1,138 @@
+<section class="landing-page">
+  <div class="landing-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="brand-mark">A</div>
+        <div>
+          <span class="brand-name">AuhenticationSistem</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Sistema seguro de registro y autenticación de usuarios</span>
+        <h1>AuhenticationSistem</h1>
+        <p>
+          Gestiona accesos, crea cuentas y protege tus rutas con un sistema de autenticación moderno,
+          limpio y seguro.
+        </p>
+
+        <div class="cta-group">
+          <button type="button" class="primary-btn" (click)="openRegisterModal()">Registrarse</button>
+          <button type="button" class="secondary-btn" (click)="openLoginModal()">Iniciar sesión</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="card-badge">Seguridad</div>
+        <h2>Autenticación lista para producción</h2>
+        <ul>
+          <li>Registro con validación</li>
+          <li>JWT en sesión</li>
+          <li>Protección de rutas</li>
+          <li>Gestión de roles</li>
+        </ul>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="showRegisterModal" (click)="closeRegisterModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Registrarse</h3>
+        <button type="button" class="close-btn" aria-label="Cerrar modal" (click)="closeRegisterModal()">×</button>
+      </div>
+
+      <form [formGroup]="registerForm" (ngSubmit)="register()" novalidate>
+        <div class="field-group">
+          <label for="nombreCompleto">Nombre completo</label>
+          <input id="nombreCompleto" type="text" formControlName="nombreCompleto" placeholder="Juan Pérez" />
+          <small class="error-text" *ngIf="registerNombre?.touched && registerNombre?.hasError('required')">
+            El nombre es obligatorio.
+          </small>
+          <small class="error-text" *ngIf="registerNombre?.touched && registerNombre?.hasError('minlength')">
+            El nombre debe tener al menos 3 caracteres.
+          </small>
+          <small class="error-text" *ngIf="registerNombreServerError">{{ registerNombreServerError }}</small>
+        </div>
+
+        <div class="field-group">
+          <label for="registerEmail">Correo electrónico</label>
+          <input id="registerEmail" type="email" formControlName="email" placeholder="juan@example.com" />
+          <small class="error-text" *ngIf="registerEmail?.touched && registerEmail?.hasError('required')">
+            El correo es obligatorio.
+          </small>
+          <small class="error-text" *ngIf="registerEmail?.touched && registerEmail?.hasError('email')">
+            Ingresa un correo electrónico válido.
+          </small>
+          <small class="error-text" *ngIf="registerEmailServerError">{{ registerEmailServerError }}</small>
+        </div>
+
+        <div class="field-group">
+          <label for="registerPassword">Contraseña</label>
+          <input id="registerPassword" type="password" formControlName="password" placeholder="••••••••" />
+          <small class="error-text" *ngIf="registerPassword?.touched && registerPassword?.hasError('required')">
+            La contraseña es obligatoria.
+          </small>
+          <small class="error-text" *ngIf="registerPassword?.touched && registerPassword?.hasError('minlength')">
+            La contraseña debe tener al menos 8 caracteres.
+          </small>
+          <small class="error-text" *ngIf="registerPassword?.touched && registerPassword?.hasError('uppercase')">
+            La contraseña debe incluir al menos una mayúscula.
+          </small>
+          <small class="error-text" *ngIf="registerPassword?.touched && registerPassword?.hasError('number')">
+            La contraseña debe incluir al menos un número.
+          </small>
+          <small class="error-text" *ngIf="registerPassword?.touched && registerPassword?.hasError('special')">
+            La contraseña debe incluir al menos un carácter especial.
+          </small>
+          <small class="error-text" *ngIf="registerPasswordServerError">{{ registerPasswordServerError }}</small>
+        </div>
+
+        <div class="form-status success" *ngIf="registerSuccessMessage">{{ registerSuccessMessage }}</div>
+
+        <button type="submit" class="primary-btn submit-btn" [disabled]="registerSubmitting || registerForm.invalid">
+          {{ registerSubmitting ? 'Registrando...' : 'Crear cuenta' }}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="showLoginModal" (click)="closeLoginModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3>Iniciar sesión</h3>
+        <button type="button" class="close-btn" aria-label="Cerrar modal" (click)="closeLoginModal()">×</button>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate>
+        <div class="field-group">
+          <label for="loginEmail">Correo electrónico</label>
+          <input id="loginEmail" type="email" formControlName="email" placeholder="juan@example.com" />
+          <small class="error-text" *ngIf="loginEmail?.touched && loginEmail?.hasError('required')">
+            El correo es obligatorio.
+          </small>
+          <small class="error-text" *ngIf="loginEmail?.touched && loginEmail?.hasError('email')">
+            Ingresa un correo electrónico válido.
+          </small>
+        </div>
+
+        <div class="field-group">
+          <label for="loginPassword">Contraseña</label>
+          <input id="loginPassword" type="password" formControlName="password" placeholder="••••••••" />
+          <small class="error-text" *ngIf="loginPassword?.touched && loginPassword?.hasError('required')">
+            La contraseña es obligatoria.
+          </small>
+        </div>
+
+        <div class="form-status error" *ngIf="loginMessage">{{ loginMessage }}</div>
+        <div class="form-status error" *ngIf="loginErrorMessage">{{ loginErrorMessage }}</div>
+
+        <button type="submit" class="primary-btn submit-btn" [disabled]="loginSubmitting || loginForm.invalid">
+          {{ loginSubmitting ? 'Ingresando...' : 'Iniciar sesión' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</section>

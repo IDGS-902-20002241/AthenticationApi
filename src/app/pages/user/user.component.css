@@ -1,0 +1,277 @@
+.user-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 18px;
+  background: #dfe4eb;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.user-shell {
+  width: min(980px, 100%);
+}
+
+.browser-window {
+  background: #f5f5f3;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px 12px 16px 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(25, 35, 53, 0.15);
+}
+
+.browser-bar {
+  display: grid;
+  grid-template-columns: 120px 1fr 90px;
+  align-items: center;
+  gap: 14px;
+  background: #e7e4e2;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 12px 14px;
+}
+
+.browser-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: block;
+}
+
+.dot.red { background: #ef6d5d; }
+.dot.yellow { background: #f1c75a; }
+.dot.green { background: #76c67d; }
+
+.address-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+  min-height: 32px;
+  padding: 0 14px;
+  color: #4b4b4b;
+  font-size: 0.92rem;
+}
+
+.lock {
+  font-size: 0.8rem;
+  color: #4b4b4b;
+}
+
+.mini-logout-btn,
+.logout-btn,
+.copy-btn {
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.mini-logout-btn {
+  justify-self: end;
+  background: #f2f2f2;
+  color: #3b3b3b;
+  border-radius: 18px;
+  padding: 7px 12px;
+  min-width: 72px;
+}
+
+.panel-surface {
+  background: linear-gradient(180deg, #f8f8f8 0%, #efefef 100%);
+  padding: 26px 20px 20px;
+}
+
+.welcome-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr;
+  gap: 24px;
+}
+
+.welcome-panel,
+.details-panel {
+  background: rgba(255, 255, 255, 0.34);
+  border-radius: 18px;
+  padding: 18px 20px;
+}
+
+.welcome-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 260px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2b2b2b;
+}
+
+.welcome-panel h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  color: #1d1e20;
+}
+
+.user-email {
+  margin: 14px 0 18px;
+  font-size: 1.05rem;
+  color: #4a4f57;
+}
+
+.token-status,
+.roles-wrap {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.token-status strong,
+.info-row strong {
+  font-size: 1rem;
+  color: #1d1f22;
+}
+
+.label {
+  color: #646b75;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.role-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.role-badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(88, 96, 112, 0.08);
+  border: 1px solid rgba(88, 96, 112, 0.14);
+  color: #404856;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.details-panel {
+  display: grid;
+  gap: 18px;
+}
+
+.detail-card,
+.token-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 18px 16px;
+}
+
+.detail-card h2,
+.token-card h2 {
+  margin: 0 0 14px;
+  font-size: 1.4rem;
+  color: #1b1d20;
+}
+
+.info-row {
+  display: grid;
+  gap: 6px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ececec;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.token-box {
+  background: #f6f7f9;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 14px;
+  min-height: 92px;
+  color: #3b4048;
+  word-break: break-word;
+  white-space: pre-wrap;
+  line-height: 1.5;
+  font-size: 0.9rem;
+}
+
+.copy-btn {
+  width: 100%;
+  margin-top: 14px;
+  background: linear-gradient(135deg, #5a69ff, #7a59ef);
+  color: white;
+  border-radius: 12px;
+  padding: 11px 16px;
+}
+
+.logout-btn {
+  background: linear-gradient(135deg, #f1625d, #db446a);
+  color: white;
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin-top: 18px;
+}
+
+.mini-logout-btn:hover,
+.logout-btn:hover,
+.copy-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.96;
+}
+
+.alert {
+  margin-bottom: 18px;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-weight: 700;
+}
+
+.alert.error {
+  background: #ffe9ea;
+  color: #a41a2d;
+  border: 1px solid #f3ced4;
+}
+
+.alert.success {
+  background: #eafaf0;
+  color: #1b7a4a;
+  border: 1px solid #cfeccd;
+}
+
+.loading-state {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 16px;
+  padding: 26px;
+  color: #48515e;
+  font-weight: 700;
+}
+
+@media (max-width: 820px) {
+  .browser-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .mini-logout-btn {
+    justify-self: stretch;
+  }
+
+  .welcome-layout {
+    grid-template-columns: 1fr;
+  }
+}
